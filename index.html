@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แพลนบอดี้เวท Beginner — เฟิร์น</title>
+<style>
+:root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --orange:#f4a261; --red:#e76f51; --teal:#2a9d8f; --yellow:#e9c46a; --bg:#f8fafc; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Loma','Sarabun','Noto Sans Thai','Inter',system-ui,sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+.wrap { max-width:860px; margin:0 auto; padding:24px 16px 48px; }
+.hero { background:linear-gradient(135deg,#1f2937,#334155); color:#fff; border-radius:16px; padding:26px; }
+.kicker { color:var(--orange); letter-spacing:3px; font-size:12px; font-weight:700; }
+.hero h1 { font-size:28px; margin:8px 0 6px; }
+.hero p { color:#cbd5e1; font-size:14px; }
+.btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+a.pdf { background:var(--orange); color:var(--ink); font-weight:700; font-size:14px; padding:9px 16px; border-radius:24px; text-decoration:none; }
+a.pdf:hover { background:#fff; }
+a.pdf.ghost { background:transparent; color:#fff; border:1px solid #64748b; }
+a.pdf.ghost:hover { border-color:#fff; }
+h2 { font-size:17px; border-left:4px solid var(--red); padding-left:9px; margin:26px 0 10px; }
+.week { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:16px; }
+.wd { border:1px solid var(--line); background:var(--bg); border-radius:10px; padding:10px 4px; text-align:center; font-size:12px; color:var(--muted); text-decoration:none; }
+.wd b { display:block; font-size:15px; color:var(--ink); }
+.wd span { font-size:11px; }
+.wd.on { background:#1f2937; color:#e5e7eb; border-color:#1f2937; }
+.wd.on b { color:var(--orange); }
+.wd.on:hover { background:#334155; }
+.flow { display:grid; grid-template-columns:1fr 1.5fr 1fr 1fr; gap:6px; margin-top:8px; }
+.flow div { border-radius:10px; padding:9px 11px; color:#fff; font-size:12px; }
+.flow b { display:block; font-size:14px; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.box { border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.box h3 { font-size:15px; margin-bottom:8px; }
+ul.l { list-style:none; }
+ul.l li { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid #f1f5f9; font-size:14px; }
+ul.l li:last-child { border-bottom:0; }
+ul.l i { color:var(--muted); font-style:normal; font-size:13px; }
+.day { border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:14px; scroll-margin-top:12px; }
+.dh { background:#1f2937; color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.dname { font-size:18px; font-weight:700; }
+.dname::first-letter { color:var(--orange); }
+.dsub { font-size:13px; color:#cbd5e1; }
+.tag { background:var(--orange); color:var(--ink); border-radius:20px; padding:3px 12px; font-size:12px; font-weight:700; }
+.ex { display:grid; grid-template-columns:28px 1fr auto auto; gap:12px; align-items:center; padding:12px 16px; border-top:1px solid #f1f5f9; }
+.ex:nth-child(even) { background:var(--bg); }
+.n { width:26px; height:26px; border-radius:50%; background:#1f2937; color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.nm { font-weight:700; font-size:15px; }
+.how { color:var(--muted); font-size:13px; }
+.meta { text-align:right; min-width:92px; }
+.sr { color:var(--red); font-weight:700; font-size:15px; white-space:nowrap; }
+.rest { color:var(--muted); font-size:12px; white-space:nowrap; }
+a.clip { display:inline-block; background:#fde8e0; color:var(--red); border-radius:20px; padding:5px 12px; font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
+a.clip:hover { background:var(--red); color:#fff; }
+.tip { background:#fef9e7; border-left:4px solid var(--yellow); border-radius:6px; padding:10px 14px; font-size:13px; margin:10px 16px 14px; }
+.tip b { color:#b7791f; margin-right:8px; }
+.do { background:#e8f5f2; border:1px solid #cde9e3; border-radius:12px; padding:14px 16px; font-size:14px; }
+.dont { background:#fdecea; border:1px solid #f8d3cd; border-radius:12px; padding:14px 16px; font-size:14px; }
+.do .tt { color:var(--teal); font-weight:700; margin-bottom:6px; }
+.dont .tt { color:var(--red); font-weight:700; margin-bottom:6px; }
+.ladder div { padding:3px 0; }
+.foot { text-align:center; color:#9ca3af; font-size:12px; margin-top:28px; }
+@media (max-width:640px) {
+  .week { grid-template-columns:repeat(4,1fr); }
+  .flow, .two { grid-template-columns:1fr; }
+  .ex { grid-template-columns:26px 1fr; }
+  .meta { grid-column:2; text-align:left; display:flex; gap:10px; align-items:baseline; }
+  .go { grid-column:2; }
+}
+@media print { a.clip { background:none; padding:0; } .day { break-inside:avoid; } }
+</style></head>
+<body><div class="wrap">
+<div class="hero"><div class="kicker">BEGINNER BODYWEIGHT PLAN</div>
+<h1>แพลนบอดี้เวทของเฟิร์น</h1>
+<p>4 วัน/สัปดาห์ · เวท 60 นาที + คาร์ดิโอ 30 นาที · ทำที่บ้าน ใช้แค่กำแพง เก้าอี้ ผ้าขนหนู</p>
+<div class="btns"><a class="pdf" href="Fern_Nutrition_Plan_1850.pdf" target="_blank" rel="noopener">📄 เปิดแพลนอาหาร (PDF)</a>
+<a class="pdf ghost" href="Fern_Nutrition_Plan_1850.pdf" download>⬇ ดาวน์โหลด PDF</a></div></div>
+
+<div class="week"><div class="wd"><b>จ.</b>พัก<br><span>เดิน 7k ก้าว</span></div><a class="wd on" href="#tue"><b>อ.</b>UPPER<br><span>+ คาร์ดิโอ 30'</span></a><a class="wd on" href="#wed"><b>พ.</b>LOWER A<br><span>+ คาร์ดิโอ 30'</span></a><div class="wd"><b>พฤ.</b>พัก<br><span>ยืดเหยียด</span></div><div class="wd"><b>ศ.</b>พัก<br><span>เดิน 7k ก้าว</span></div><a class="wd on" href="#sat"><b>ส.</b>FULL BODY<br><span>+ คาร์ดิโอ 30'</span></a><a class="wd on" href="#sun"><b>อา.</b>LOWER B<br><span>+ คาร์ดิโอ 30'</span></a></div>
+<div class="flow">
+<div style="background:var(--orange)"><b>วอร์มอัพ 10'</b>ข้อต่อ + ชีพจรขึ้น</div>
+<div style="background:var(--red)"><b>เวทหลัก ~40'</b>จบเซตแบบยังเหลือแรงอีก 3-4 ครั้ง</div>
+<div style="background:#334155"><b>คูลดาวน์ 10'</b>ยืดเหยียด</div>
+<div style="background:var(--teal)"><b>คาร์ดิโอ 30'</b>Low-impact โซน 2</div>
+</div>
+
+<h2>วอร์มอัพ + คูลดาวน์ (ใช้ทุกวันเทรน)</h2>
+<div class="two">
+<div class="box"><h3>🔥 วอร์มอัพ 10 นาที</h3><ul class="l"><li><span>ย่ำเท้าอยู่กับที่ · <i>2 นาที</i></span><a class="clip" href="https://www.youtube.com/results?search_query=march+in+place+warm+up" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>หมุนแขน / หมุนไหล่ · <i>1 นาที</i></span><a class="clip" href="https://www.youtube.com/results?search_query=arm+circles+warm+up" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>หมุนสะโพก · <i>1 นาที</i></span><a class="clip" href="https://www.youtube.com/results?search_query=hip+circles+warm+up" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>Standing Cat-Cow · <i>1 นาที</i></span><a class="clip" href="https://www.youtube.com/results?search_query=standing+cat+cow" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>Step Touch · <i>2 นาที</i></span><a class="clip" href="https://www.youtube.com/results?search_query=step+touch+warm+up+low+impact" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>ลุก-นั่งเก้าอี้ช้าๆ · <i>10 ครั้ง</i></span><a class="clip" href="https://www.youtube.com/results?search_query=sit+to+stand+exercise+beginner" target="_blank" rel="noopener">▶ คลิป</a></li></ul></div>
+<div class="box"><h3>🧘 คูลดาวน์ 10 นาที</h3><ul class="l"><li><span>ยืดต้นขาหน้า (จับผนัง) · <i>ค้าง 20-30 วิ</i></span><a class="clip" href="https://www.youtube.com/results?search_query=standing+quad+stretch" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>ยืดต้นขาหลัง (นั่งเก้าอี้) · <i>ค้าง 20-30 วิ</i></span><a class="clip" href="https://www.youtube.com/results?search_query=seated+hamstring+stretch" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>ยืดน่อง (ดันกำแพง) · <i>ค้าง 20-30 วิ</i></span><a class="clip" href="https://www.youtube.com/results?search_query=wall+calf+stretch" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>ยืดอก (มือวางวงกบประตู) · <i>ค้าง 20-30 วิ</i></span><a class="clip" href="https://www.youtube.com/results?search_query=doorway+chest+stretch" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>ยืดสะโพก (นั่งไขว่ห้าง) · <i>ค้าง 20-30 วิ</i></span><a class="clip" href="https://www.youtube.com/results?search_query=seated+figure+4+stretch" target="_blank" rel="noopener">▶ คลิป</a></li></ul></div>
+</div>
+
+<h2>ท่าเวทแต่ละวัน</h2>
+<section id="tue" class="day">
+<div class="dh"><div><div class="dname">อังคาร — UPPER</div><div class="dsub">อก · หลัง · ไหล่ · แขน · แกนกลาง — ยืน/นั่งเก้าอี้ ไม่ต้องลงพื้น</div></div><span class="tag">ทำทีละท่าจนครบเซต</span></div>
+<div class="ex"><div class="n">1</div>
+<div class="body"><div class="nm">Wall Push-up</div><div class="how">ยืนห่างกำแพง 1 ช่วงแขน มือระดับไหล่ งอศอกให้อกเข้าหากำแพง แล้วดันกลับ</div></div>
+<div class="meta"><div class="sr">3 × 8-12</div><div class="rest">พัก 90 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=wall+push+up+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">2</div>
+<div class="body"><div class="nm">Doorframe Row</div><div class="how">จับวงกบประตู 2 มือ เอนตัวไปด้านหลังนิดเดียว แล้วดึงตัวกลับ บีบสะบัก</div></div>
+<div class="meta"><div class="sr">3 × 8-10</div><div class="rest">พัก 90 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=doorframe+row+exercise" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">3</div>
+<div class="body"><div class="nm">Wall Slide</div><div class="how">หลังพิงกำแพง ยกแขนเป็นรูปตัว W แล้วเลื่อนขึ้นลงช้าๆ</div></div>
+<div class="meta"><div class="sr">3 × 10</div><div class="rest">พัก 60 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=wall+slide+exercise+shoulder" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">4</div>
+<div class="body"><div class="nm">Seated Arm Raise</div><div class="how">นั่งเก้าอี้ ยกแขนไปข้างหน้าแล้วกางออกข้าง ถือขวดน้ำเล็กได้</div></div>
+<div class="meta"><div class="sr">3 × 10</div><div class="rest">พัก 60 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=seated+front+lateral+raise+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">5</div>
+<div class="body"><div class="nm">Towel Pull-apart</div><div class="how">ถือผ้าขนหนูให้ตึงระดับอก ดึงออกด้านข้าง บีบสะบัก</div></div>
+<div class="meta"><div class="sr">3 × 12</div><div class="rest">พัก 45 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=towel+pull+apart+exercise" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">6</div>
+<div class="body"><div class="nm">Wall Plank</div><div class="how">มือดันกำแพง ลำตัวตรงตั้งแต่หัวถึงส้นเท้า เกร็งท้องค้างไว้</div></div>
+<div class="meta"><div class="sr">3 × 15-30 วิ</div><div class="rest">พัก 45 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=wall+plank+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">7</div>
+<div class="body"><div class="nm">Seated Knee Lift</div><div class="how">นั่งขอบเก้าอี้ เกร็งท้อง ยกเข่าสลับซ้าย-ขวา</div></div>
+<div class="meta"><div class="sr">3 × 8/ข้าง</div><div class="rest">พัก 45 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=seated+knee+lift+exercise" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div></section><section id="wed" class="day">
+<div class="dh"><div><div class="dname">พุธ — LOWER A</div><div class="dsub">ต้นขา + ก้น — มีที่จับตลอด</div></div><span class="tag">ทำทีละท่าจนครบเซต</span></div>
+<div class="ex"><div class="n">1</div>
+<div class="body"><div class="nm">Sit-to-Stand</div><div class="how">ลุก-นั่งจากเก้าอี้ ใช้มือดันเข่าช่วยได้ ตอนนั่งลงให้ลงช้าๆ</div></div>
+<div class="meta"><div class="sr">3 × 8-10</div><div class="rest">พัก 90 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=sit+to+stand+exercise+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">2</div>
+<div class="body"><div class="nm">Standing Hip Extension</div><div class="how">จับผนัง เหยียดขาไปด้านหลังช้าๆ บีบก้น ลำตัวไม่เอียง</div></div>
+<div class="meta"><div class="sr">3 × 10/ข้าง</div><div class="rest">พัก 60 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=standing+hip+extension+exercise" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">3</div>
+<div class="body"><div class="nm">Standing Side Leg Raise</div><div class="how">จับผนัง ยกขากางออกด้านข้าง ลำตัวตรง</div></div>
+<div class="meta"><div class="sr">3 × 10/ข้าง</div><div class="rest">พัก 60 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=standing+side+leg+raise+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">4</div>
+<div class="body"><div class="nm">Seated Leg Extension</div><div class="how">นั่งเก้าอี้ เหยียดเข่าตรง ค้าง 2 วิ แล้ววางลง</div></div>
+<div class="meta"><div class="sr">3 × 12/ข้าง</div><div class="rest">พัก 45 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=seated+leg+extension+no+equipment" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">5</div>
+<div class="body"><div class="nm">Standing Calf Raise</div><div class="how">จับผนัง เขย่งปลายเท้าขึ้นลงช้าๆ</div></div>
+<div class="meta"><div class="sr">3 × 12-15</div><div class="rest">พัก 45 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=standing+calf+raise+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">6</div>
+<div class="body"><div class="nm">Glute Bridge</div><div class="how">นอนหงายบนเสื่อ ยกสะโพก บีบก้น · ลงพื้นลำบาก: นั่งเกร็งก้นค้าง 5 วิแทน</div></div>
+<div class="meta"><div class="sr">3 × 10</div><div class="rest">พัก 60 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=glute+bridge+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div></section><section id="sat" class="day">
+<div class="dh"><div><div class="dname">เสาร์ — FULL BODY</div><div class="dsub">ทั้งตัว — ทำเป็นวงจร</div></div><span class="tag">วงจร 3 รอบ · ทำท่าต่อกัน พักท่าละ 30 วิ · พักระหว่างรอบ 2 นาที</span></div>
+<div class="ex"><div class="n">1</div>
+<div class="body"><div class="nm">Sit-to-Stand</div><div class="how">ลุก-นั่งจากเก้าอี้ ใช้มือช่วยได้</div></div>
+<div class="meta"><div class="sr">3 × 8</div><div class="rest">พัก 30 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=sit+to+stand+exercise+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">2</div>
+<div class="body"><div class="nm">Wall Push-up</div><div class="how">ระดับเดียวกับวันอังคาร</div></div>
+<div class="meta"><div class="sr">3 × 8-10</div><div class="rest">พัก 30 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=wall+push+up+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">3</div>
+<div class="body"><div class="nm">Doorframe Row</div><div class="how">บีบสะบักตอนดึงตัวเข้า</div></div>
+<div class="meta"><div class="sr">3 × 8-10</div><div class="rest">พัก 30 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=doorframe+row+exercise" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">4</div>
+<div class="body"><div class="nm">Standing March</div><div class="how">ย่ำเท้ายกเข่าอยู่กับที่ แกว่งแขน</div></div>
+<div class="meta"><div class="sr">3 × 30 วิ</div><div class="rest">พัก 30 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=standing+march+exercise+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">5</div>
+<div class="body"><div class="nm">Wall Plank</div><div class="how">เกร็งท้อง ลำตัวตรง</div></div>
+<div class="meta"><div class="sr">3 × 15-20 วิ</div><div class="rest">พัก 30 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=wall+plank+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">6</div>
+<div class="body"><div class="nm">Standing Side Bend</div><div class="how">ยืนเอียงตัวซ้าย-ขวา มือไถลงข้างขา</div></div>
+<div class="meta"><div class="sr">3 × 8/ข้าง</div><div class="rest">พัก 2 นาที ท้ายรอบ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=standing+side+bend+exercise" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="tip"><b>NOTE</b>เสาร์ต่อด้วยอาทิตย์ ใช้ขา 2 วันติด → วันเสาร์ออกแรงขาแค่ ~70% เก็บแรงไว้ Lower B</div></section><section id="sun" class="day">
+<div class="dh"><div><div class="dname">อาทิตย์ — LOWER B</div><div class="dsub">ก้น + สะโพก + การทรงตัว</div></div><span class="tag">ทำทีละท่าจนครบเซต</span></div>
+<div class="ex"><div class="n">1</div>
+<div class="body"><div class="nm">Mini Squat (จับพนักเก้าอี้)</div><div class="how">ย่อแค่ 1/4 ทาง หลังตรง น้ำหนักอยู่ที่ส้นเท้า</div></div>
+<div class="meta"><div class="sr">3 × 8-10</div><div class="rest">พัก 90 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=chair+assisted+mini+squat+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">2</div>
+<div class="body"><div class="nm">Step Tap</div><div class="how">แตะปลายเท้าบนขั้นบันไดสลับซ้าย-ขวา จับราวได้</div></div>
+<div class="meta"><div class="sr">3 × 10/ข้าง</div><div class="rest">พัก 60 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=step+tap+exercise+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">3</div>
+<div class="body"><div class="nm">Standing Hamstring Curl</div><div class="how">จับผนัง พับส้นเท้าไปหาก้นช้าๆ</div></div>
+<div class="meta"><div class="sr">3 × 10/ข้าง</div><div class="rest">พัก 60 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=standing+hamstring+curl+bodyweight" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">4</div>
+<div class="body"><div class="nm">Seated Hip Abduction</div><div class="how">นั่งเก้าอี้ มือต้านด้านนอกเข่า แล้วดันเข่ากางออก ค้าง 3 วิ</div></div>
+<div class="meta"><div class="sr">3 × 10</div><div class="rest">พัก 45 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=seated+hip+abduction+isometric" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">5</div>
+<div class="body"><div class="nm">Wall Sit ตื้นๆ</div><div class="how">พิงกำแพง ย่อเข่าแค่นิดเดียว</div></div>
+<div class="meta"><div class="sr">3 × 15-20 วิ</div><div class="rest">พัก 60 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=wall+sit+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div><div class="ex"><div class="n">6</div>
+<div class="body"><div class="nm">Single-leg Balance</div><div class="how">จับผนังเบาๆ ยืนขาเดียว</div></div>
+<div class="meta"><div class="sr">3 × 20 วิ/ข้าง</div><div class="rest">พัก 30 วิ</div></div>
+<div class="go"><a class="clip" href="https://www.youtube.com/results?search_query=single+leg+balance+exercise+beginner" target="_blank" rel="noopener">▶ ดูคลิป</a></div></div></section>
+
+<h2>คาร์ดิโอ 30 นาที — หลังเวททุกวันเทรน</h2>
+<div class="two">
+<div class="box"><h3>เลือก 1 อย่าง (แรงกระแทกต่ำ)</h3><ul class="l"><li><span>เดินเร็ว / เดินลู่ชัน 2-5%</span><a class="clip" href="https://www.youtube.com/results?search_query=incline+walking+beginner" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>ปั่นจักรยาน (นั่ง)</span><a class="clip" href="https://www.youtube.com/results?search_query=stationary+bike+beginner+workout" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>Elliptical</span><a class="clip" href="https://www.youtube.com/results?search_query=elliptical+beginner+workout" target="_blank" rel="noopener">▶ คลิป</a></li><li><span>ที่บ้าน: เดินอยู่กับที่ 30 นาที</span><a class="clip" href="https://www.youtube.com/results?search_query=30+minute+walk+at+home+low+impact+beginner" target="_blank" rel="noopener">▶ คลิป</a></li></ul></div>
+<div class="box"><h3>ความหนักที่ถูก = โซน 2</h3><ul class="l">
+<li>หายใจแรงขึ้น แต่ยังพูดเป็นประโยคได้</li>
+<li>ชีพจรประมาณ 115-135 ครั้ง/นาที</li>
+<li>สัปดาห์ 1-2: เดิน 15' × 2 รอบ แล้วค่อยต่อเป็น 30'</li>
+<li>ยังไม่แนะนำวิ่ง/กระโดดช่วงแรก</li>
+</ul></div>
+</div>
+
+<h2>เพิ่มความยาก + ความปลอดภัย</h2>
+<div class="two">
+<div class="do"><div class="tt">📈 ขั้นบันไดความยาก</div>
+<div style="font-size:13px;color:var(--muted);margin-bottom:6px">ขยับขึ้น 1 ขั้น เมื่อทำครบทุกเซตได้ 2 ครั้งติด</div>
+<div class="ladder">
+<div><b>Push-up:</b> กำแพง → เคาน์เตอร์/โต๊ะ → เก้าอี้ที่ชิดผนัง → คุกเข่า <a class="clip" href="https://www.youtube.com/results?search_query=incline+push+up+progression+beginner" target="_blank" rel="noopener">▶</a></div>
+<div><b>Squat:</b> ลุกจากเก้าอี้ใช้มือช่วย → ไม่ใช้มือ → เก้าอี้ต่ำลง <a class="clip" href="https://www.youtube.com/results?search_query=box+squat+beginner" target="_blank" rel="noopener">▶</a></div>
+<div><b>Plank:</b> กำแพง → โต๊ะ → คุกเข่าบนพื้น <a class="clip" href="https://www.youtube.com/results?search_query=incline+plank+beginner" target="_blank" rel="noopener">▶</a></div>
+</div></div>
+<div class="dont"><div class="tt">⚠ ความปลอดภัย</div>
+ใส่รองเท้ามีพื้นรองรับ · เจ็บแปลบที่ข้อต่อ = หยุดแล้วเปลี่ยนท่า · หายใจออกตอนออกแรง ไม่กลั้นหายใจ · มีความดัน/เบาหวาน/ปวดข้อ ควรปรึกษาแพทย์ก่อนเริ่ม</div>
+</div>
+
+<div class="foot">ลิงก์คลิปเปิดผลค้นหาท่านั้นบน YouTube · แพลนนี้เพื่อการศึกษา ปรึกษาผู้เชี่ยวชาญก่อนเริ่มออกกำลังกาย</div>
+</div></body></html>
